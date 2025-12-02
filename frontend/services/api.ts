@@ -49,6 +49,11 @@ export const authAPI = {
     const response = await api.post('/login.php', { userid, password });
     return response.data;
   },
+  
+  loginWithOTP: async (mobile: string, otp: string) => {
+    const response = await api.post('/login_with_otp.php', { mobile, otp });
+    return response.data;
+  },
 };
 
 export const applicationsAPI = {
