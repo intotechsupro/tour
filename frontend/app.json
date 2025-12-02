@@ -33,6 +33,18 @@
           "resizeMode": "contain",
           "backgroundColor": "#000"
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Chandana Enterprise to access your camera for QR scanning."
+        }
+      ],
+      [
+        "expo-barcode-scanner",
+        {
+          "cameraPermission": "Allow Chandana Enterprise to scan QR codes for mobile link processing."
+        }
       ]
     ],
     "experiments": {
