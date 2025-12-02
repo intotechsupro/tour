@@ -28,6 +28,9 @@ export default function Index() {
         <Text style={styles.title}>Chandana Enterprise</Text>
         <Text style={styles.subtitle}>Mobile Link Processing</Text>
       </View>
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>Developed by Supravat</Text>
+      </View>
     </View>
   );
 }
