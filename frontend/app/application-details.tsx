@@ -183,7 +183,7 @@ export default function ApplicationDetails() {
                 source={{ 
                   uri: application.qr_file.startsWith('http') 
                     ? application.qr_file 
-                    : `https://chandanaenterprise.com/backpanel/${application.qr_file}` 
+                    : `https://chandanaenterprise.com/${application.qr_file}` 
                 }} 
                 style={styles.qrImage} 
               />
