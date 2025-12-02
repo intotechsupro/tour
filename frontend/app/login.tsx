@@ -100,9 +100,9 @@ export default function Login() {
           </TouchableOpacity>
 
           <View style={styles.demoInfo}>
-            <Text style={styles.demoText}>Demo Credentials:</Text>
-            <Text style={styles.demoDetail}>UserID: dataentry</Text>
-            <Text style={styles.demoDetail}>Password: password123</Text>
+            <Text style={styles.demoText}>Test Credentials:</Text>
+            <Text style={styles.demoDetail}>UserID: TESTDATA</Text>
+            <Text style={styles.demoDetail}>Password: test123</Text>
           </View>
         </View>
       </View>
