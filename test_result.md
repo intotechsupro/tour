@@ -212,7 +212,7 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Implemented dashboard with pending/success/rejected stats, searchable application list, pull-to-refresh, auto-refresh every 10 seconds."
+        comment: "Implemented dashboard with pending/success/rejected stats, searchable application list, pull-to-refresh, auto-refresh every 10 seconds. Added 'Developed by Supravat' credit in footer."
         
   - task: "Application details screen"
     implemented: true
