@@ -171,10 +171,10 @@ export default function Login() {
             // UserID Login Form
             <>
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>User ID</Text>
+                <Text style={styles.label}>User ID / Mobile / Email</Text>
                 <TextInput
                   style={styles.input}
-                  placeholder="Enter your user ID"
+                  placeholder="Enter UserID, Mobile or Email"
                   value={userid}
                   onChangeText={setUserid}
                   autoCapitalize="none"
