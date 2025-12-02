@@ -69,4 +69,15 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#a4b0f5',
   },
+  footer: {
+    position: 'absolute',
+    bottom: 30,
+    width: '100%',
+    alignItems: 'center',
+  },
+  footerText: {
+    fontSize: 14,
+    color: '#a4b0f5',
+    fontStyle: 'italic',
+  },
 });
