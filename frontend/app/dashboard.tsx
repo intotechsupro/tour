@@ -208,6 +208,11 @@ export default function Dashboard() {
             <Text style={styles.emptyText}>No applications found</Text>
           </View>
         }
+        ListFooterComponent={
+          <View style={styles.footerCredit}>
+            <Text style={styles.footerCreditText}>Developed by Supravat</Text>
+          </View>
+        }
       />
     </View>
   );
