@@ -167,6 +167,11 @@ export default function Login() {
                 <Text style={styles.demoDetail}>OTP: Any 6 digits</Text>
               </View>
             </>
+          )}
+          
+          <View style={styles.developerCredit}>
+            <Text style={styles.developerText}>Developed by Supravat</Text>
+            </>
           ) : (
             // UserID Login Form
             <>
