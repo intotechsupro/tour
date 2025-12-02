@@ -1,9 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator, TextInput, Platform } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { BarCodeScanner } from 'expo-barcode-scanner';
 import { applicationsAPI } from '../services/api';
 import { Ionicons } from '@expo/vector-icons';
+
+// Conditional import for native QR scanner
+let BarCodeScanner: any = null;
+try {
+  if (Platform.OS !== 'web') {
+    BarCodeScanner = require('expo-barcode-scanner').BarCodeScanner;
+  }
+} catch (error) {
+  console.log('BarCodeScanner not available, using manual input');
+}
 
 export default function QRScanner() {
   const router = useRouter();
