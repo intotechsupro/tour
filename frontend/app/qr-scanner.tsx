@@ -34,10 +34,9 @@ export default function QRScanner() {
     }
   }, [manualMode]);
 
-  const handleBarCodeScanned = async ({ type, data }: { type: string; data: string }) => {
-    if (scanned || uploading) return;
+  const handleQRSubmit = async (data: string) => {
+    if (uploading || !data.trim()) return;
     
-    setScanned(true);
     setUploading(true);
 
     try {
@@ -58,14 +57,26 @@ export default function QRScanner() {
         );
       } else {
         Alert.alert('Error', 'Failed to save QR code');
-        setScanned(false);
       }
     } catch (error: any) {
       console.error('Save QR error:', error);
       Alert.alert('Error', error.response?.data?.detail || 'Failed to save QR code');
-      setScanned(false);
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleBarCodeScanned = async ({ type, data }: { type: string; data: string }) => {
+    if (scanned || uploading) return;
+    setScanned(true);
+    await handleQRSubmit(data);
+  };
+
+  const handleManualSubmit = () => {
+    if (qrText.trim()) {
+      handleQRSubmit(qrText.trim());
+    } else {
+      Alert.alert('Error', 'Please enter QR code text');
     }
   };
 
