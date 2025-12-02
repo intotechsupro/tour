@@ -1,18 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator, TextInput, Platform } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
+import { CameraView, Camera } from 'expo-camera';
 import { applicationsAPI } from '../services/api';
 import { Ionicons } from '@expo/vector-icons';
-
-// Conditional import for native QR scanner
-let BarCodeScanner: any = null;
-try {
-  if (Platform.OS !== 'web') {
-    BarCodeScanner = require('expo-barcode-scanner').BarCodeScanner;
-  }
-} catch (error) {
-  console.log('BarCodeScanner not available, using manual input');
-}
 
 export default function QRScanner() {
   const router = useRouter();
@@ -20,19 +11,20 @@ export default function QRScanner() {
   const [hasPermission, setHasPermission] = useState<boolean | null>(null);
   const [scanned, setScanned] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [manualMode, setManualMode] = useState(Platform.OS === 'web' || !BarCodeScanner);
+  const [manualMode, setManualMode] = useState(false);
   const [qrText, setQrText] = useState('');
 
   useEffect(() => {
-    if (BarCodeScanner && !manualMode) {
-      (async () => {
-        const { status } = await BarCodeScanner.requestPermissionsAsync();
-        setHasPermission(status === 'granted');
-      })();
-    } else {
-      setHasPermission(true); // Manual mode doesn't need camera permission
-    }
-  }, [manualMode]);
+    (async () => {
+      const { status } = await Camera.requestCameraPermissionsAsync();
+      setHasPermission(status === 'granted');
+      
+      // If web, start in manual mode
+      if (Platform.OS === 'web') {
+        setManualMode(true);
+      }
+    })();
+  }, []);
 
   const handleQRSubmit = async (data: string) => {
     if (uploading || !data.trim()) return;
@@ -63,13 +55,14 @@ export default function QRScanner() {
       Alert.alert('Error', error.response?.data?.detail || 'Failed to save QR code');
     } finally {
       setUploading(false);
+      setScanned(false);
     }
   };
 
-  const handleBarCodeScanned = async ({ type, data }: { type: string; data: string }) => {
+  const handleBarCodeScanned = ({ type, data }: { type: string; data: string }) => {
     if (scanned || uploading) return;
     setScanned(true);
-    await handleQRSubmit(data);
+    handleQRSubmit(data);
   };
 
   const handleManualSubmit = () => {
@@ -82,28 +75,14 @@ export default function QRScanner() {
 
   if (hasPermission === null) {
     return (
-      <View style={styles.container}>
+      <View style={styles.centerContainer}>
         <ActivityIndicator size="large" color="#4a69bd" />
         <Text style={styles.messageText}>Requesting camera permission...</Text>
       </View>
     );
   }
 
-  if (hasPermission === false) {
-    return (
-      <View style={styles.container}>
-        <Ionicons name="camera-off" size={64} color="#e74c3c" />
-        <Text style={styles.errorText}>No access to camera</Text>
-        <Text style={styles.messageText}>Please enable camera permission in settings</Text>
-        <TouchableOpacity style={styles.button} onPress={() => router.back()}>
-          <Text style={styles.buttonText}>Go Back</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
-
-  // Manual input mode (for web and when camera not available)
-  if (manualMode) {
+  if (hasPermission === false || manualMode) {
     return (
       <View style={styles.container}>
         <View style={styles.header}>
@@ -117,7 +96,11 @@ export default function QRScanner() {
         <View style={styles.manualContainer}>
           <Ionicons name="qr-code" size={80} color="#4a69bd" />
           <Text style={styles.manualTitle}>Manual QR Entry</Text>
-          <Text style={styles.manualSubtitle}>Enter the QR code text manually</Text>
+          <Text style={styles.manualSubtitle}>
+            {hasPermission === false 
+              ? 'Camera permission denied. Enter QR data manually.' 
+              : 'Enter the QR code text manually'}
+          </Text>
 
           <TextInput
             style={styles.textInput}
@@ -144,7 +127,7 @@ export default function QRScanner() {
             )}
           </TouchableOpacity>
 
-          {BarCodeScanner && Platform.OS !== 'web' && (
+          {hasPermission && Platform.OS !== 'web' && (
             <TouchableOpacity
               style={styles.switchButton}
               onPress={() => setManualMode(false)}
@@ -158,7 +141,6 @@ export default function QRScanner() {
     );
   }
 
-  // Camera mode
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -171,14 +153,14 @@ export default function QRScanner() {
         </TouchableOpacity>
       </View>
 
-      <View style={styles.cameraContainer}>
-        {BarCodeScanner && (
-          <BarCodeScanner
-            onBarCodeScanned={scanned ? undefined : handleBarCodeScanned}
-            style={StyleSheet.absoluteFillObject}
-          />
-        )}
-        
+      <CameraView
+        style={styles.camera}
+        facing="back"
+        onBarcodeScanned={scanned ? undefined : handleBarCodeScanned}
+        barcodeScannerSettings={{
+          barcodeTypes: ['qr'],
+        }}
+      >
         <View style={styles.overlay}>
           <View style={styles.scanFrame}>
             <View style={[styles.corner, styles.topLeft]} />
@@ -196,13 +178,13 @@ export default function QRScanner() {
             </View>
           </View>
         )}
-      </View>
+      </CameraView>
 
       <View style={styles.instructions}>
         <Text style={styles.instructionText}>
           {scanned ? 'QR Code Scanned!' : 'Align the QR code within the frame'}
         </Text>
-        {scanned && (
+        {scanned && !uploading && (
           <TouchableOpacity
             style={styles.scanAgainButton}
             onPress={() => setScanned(false)}
@@ -219,6 +201,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#000',
+  },
+  centerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#f5f5f5',
   },
   header: {
     backgroundColor: '#4a69bd',
@@ -237,14 +225,14 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#fff',
   },
-  cameraContainer: {
+  camera: {
     flex: 1,
-    position: 'relative',
   },
   overlay: {
-    ...StyleSheet.absoluteFillObject,
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: 'transparent',
   },
   scanFrame: {
     width: 250,
@@ -327,24 +315,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 16,
   },
-  errorText: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#e74c3c',
-    marginTop: 16,
-  },
-  button: {
-    marginTop: 24,
-    backgroundColor: '#4a69bd',
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
   manualContainer: {
     flex: 1,
     padding: 24,
@@ -363,6 +333,7 @@ const styles = StyleSheet.create({
     color: '#666',
     marginTop: 8,
     marginBottom: 32,
+    textAlign: 'center',
   },
   textInput: {
     width: '100%',
