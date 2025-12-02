@@ -20,13 +20,19 @@ export default function QRScanner() {
   const [hasPermission, setHasPermission] = useState<boolean | null>(null);
   const [scanned, setScanned] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [manualMode, setManualMode] = useState(Platform.OS === 'web' || !BarCodeScanner);
+  const [qrText, setQrText] = useState('');
 
   useEffect(() => {
-    (async () => {
-      const { status } = await BarCodeScanner.requestPermissionsAsync();
-      setHasPermission(status === 'granted');
-    })();
-  }, []);
+    if (BarCodeScanner && !manualMode) {
+      (async () => {
+        const { status } = await BarCodeScanner.requestPermissionsAsync();
+        setHasPermission(status === 'granted');
+      })();
+    } else {
+      setHasPermission(true); // Manual mode doesn't need camera permission
+    }
+  }, [manualMode]);
 
   const handleBarCodeScanned = async ({ type, data }: { type: string; data: string }) => {
     if (scanned || uploading) return;
