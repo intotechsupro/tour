@@ -200,7 +200,7 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Implemented login screen with demo credentials display."
+        comment: "Implemented login screen with demo credentials display. Added 'Developed by Supravat' credit at bottom of form."
         
   - task: "Dashboard with stats and search"
     implemented: true
