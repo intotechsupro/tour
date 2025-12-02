@@ -35,9 +35,10 @@ export default function QRScanner() {
       const response = await applicationsAPI.saveQR(id, data);
       
       if (response.success) {
+        // Auto back after successful save
         Alert.alert(
           'Success',
-          response.message || 'QR saved and auto-generated successfully',
+          'QR saved successfully!',
           [
             {
               text: 'OK',
@@ -45,8 +46,13 @@ export default function QRScanner() {
                 router.back();
               },
             },
-          ]
+          ],
+          { cancelable: false }
         );
+        // Auto dismiss after 1 second
+        setTimeout(() => {
+          router.back();
+        }, 1500);
       } else {
         Alert.alert('Error', 'Failed to save QR code');
       }
