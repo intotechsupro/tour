@@ -171,8 +171,12 @@ export default function Login() {
           
           <View style={styles.developerCredit}>
             <Text style={styles.developerText}>Developed by Supravat</Text>
-            </>
-          ) : (
+          </View>
+        </View>
+      </View>
+    </KeyboardAvoidingView>
+  );
+}
             // UserID Login Form
             <>
               <View style={styles.inputGroup}>
