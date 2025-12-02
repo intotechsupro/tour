@@ -368,4 +368,14 @@ const styles = StyleSheet.create({
     color: '#999',
     marginTop: 16,
   },
+  footerCredit: {
+    alignItems: 'center',
+    paddingVertical: 24,
+    paddingTop: 16,
+  },
+  footerCreditText: {
+    fontSize: 12,
+    color: '#999',
+    fontStyle: 'italic',
+  },
 });
