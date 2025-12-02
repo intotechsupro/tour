@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/authStore';
 
-// Use actual Chandana Enterprise backend
-const API_URL = 'https://chandanaenterprise.com/backpanel/api';
+// Use actual Chandana Enterprise backend - public_html/api
+const API_URL = 'https://chandanaenterprise.com/api';
 
 export const api = axios.create({
   baseURL: API_URL,
