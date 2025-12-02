@@ -17,8 +17,11 @@ import { authAPI } from '../services/api';
 export default function Login() {
   const router = useRouter();
   const setAuth = useAuthStore((state) => state.setAuth);
+  const [loginMode, setLoginMode] = useState<'userid' | 'otp'>('otp'); // Default to OTP
   const [userid, setUserid] = useState('');
   const [password, setPassword] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
