@@ -1,0 +1,39 @@
+diff --git a/frontend/app/login.tsx b/frontend/app/login.tsx
+index 577ef00..8767446 100644
+--- a/frontend/app/login.tsx
++++ b/frontend/app/login.tsx
+@@ -167,7 +167,16 @@ export default function Login() {
+                 <Text style={styles.demoDetail}>OTP: Any 6 digits</Text>
+               </View>
+             </>
+-          ) : (
++          )}
++          
++          <View style={styles.developerCredit}>
++            <Text style={styles.developerText}>Developed by Supravat</Text>
++          </View>
++        </View>
++      </View>
++    </KeyboardAvoidingView>
++  );
++}
+             // UserID Login Form
+             <>
+               <View style={styles.inputGroup}>
+@@ -346,4 +355,16 @@ const styles = StyleSheet.create({
+     color: '#4a69bd',
+     marginTop: 2,
+   },
++  developerCredit: {
++    alignItems: 'center',
++    marginTop: 20,
++    paddingTop: 16,
++    borderTopWidth: 1,
++    borderTopColor: '#e0e0e0',
++  },
++  developerText: {
++    fontSize: 12,
++    color: '#666',
++    fontStyle: 'italic',
++  },
+ });
