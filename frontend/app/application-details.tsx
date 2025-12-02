@@ -179,7 +179,14 @@ export default function ApplicationDetails() {
           
           {application.qr_file ? (
             <View style={styles.qrContainer}>
-              <Image source={{ uri: application.qr_file }} style={styles.qrImage} />
+              <Image 
+                source={{ 
+                  uri: application.qr_file.startsWith('http') 
+                    ? application.qr_file 
+                    : `https://chandanaenterprise.com/backpanel/${application.qr_file}` 
+                }} 
+                style={styles.qrImage} 
+              />
               <Text style={styles.qrTimestamp}>
                 Generated: {application.qr_created_at ? format(new Date(application.qr_created_at), 'hh:mm:ss a') : 'N/A'}
               </Text>
