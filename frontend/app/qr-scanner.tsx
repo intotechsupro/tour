@@ -102,6 +102,63 @@ export default function QRScanner() {
     );
   }
 
+  // Manual input mode (for web and when camera not available)
+  if (manualMode) {
+    return (
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+            <Ionicons name="arrow-back" size={24} color="#fff" />
+          </TouchableOpacity>
+          <Text style={styles.headerTitle}>Enter QR Data</Text>
+          <View style={{ width: 40 }} />
+        </View>
+
+        <View style={styles.manualContainer}>
+          <Ionicons name="qr-code" size={80} color="#4a69bd" />
+          <Text style={styles.manualTitle}>Manual QR Entry</Text>
+          <Text style={styles.manualSubtitle}>Enter the QR code text manually</Text>
+
+          <TextInput
+            style={styles.textInput}
+            placeholder="Enter QR code data..."
+            value={qrText}
+            onChangeText={setQrText}
+            multiline
+            numberOfLines={4}
+            editable={!uploading}
+          />
+
+          <TouchableOpacity
+            style={[styles.submitButton, uploading && styles.submitButtonDisabled]}
+            onPress={handleManualSubmit}
+            disabled={uploading}
+          >
+            {uploading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <>
+                <Ionicons name="checkmark-circle" size={20} color="#fff" />
+                <Text style={styles.submitButtonText}>Submit QR Data</Text>
+              </>
+            )}
+          </TouchableOpacity>
+
+          {BarCodeScanner && Platform.OS !== 'web' && (
+            <TouchableOpacity
+              style={styles.switchButton}
+              onPress={() => setManualMode(false)}
+            >
+              <Ionicons name="camera" size={20} color="#4a69bd" />
+              <Text style={styles.switchButtonText}>Switch to Camera</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      </View>
+    );
+  }
+
+  // Camera mode
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -109,14 +166,18 @@ export default function QRScanner() {
           <Ionicons name="arrow-back" size={24} color="#fff" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Scan QR Code</Text>
-        <View style={{ width: 40 }} />
+        <TouchableOpacity onPress={() => setManualMode(true)} style={styles.backButton}>
+          <Ionicons name="create" size={24} color="#fff" />
+        </TouchableOpacity>
       </View>
 
       <View style={styles.cameraContainer}>
-        <BarCodeScanner
-          onBarCodeScanned={scanned ? undefined : handleBarCodeScanned}
-          style={StyleSheet.absoluteFillObject}
-        />
+        {BarCodeScanner && (
+          <BarCodeScanner
+            onBarCodeScanned={scanned ? undefined : handleBarCodeScanned}
+            style={StyleSheet.absoluteFillObject}
+          />
+        )}
         
         <View style={styles.overlay}>
           <View style={styles.scanFrame}>
