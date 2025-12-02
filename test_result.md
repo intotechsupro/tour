@@ -269,3 +269,5 @@ test_plan:
 agent_communication:
   - agent: "main"
     message: "Completed implementation of Chandana Enterprise mobile app. Backend has 6 API endpoints matching PHP structure. Frontend has complete navigation flow: Splash → Login → Dashboard → Application Details → QR Scanner → Edit Status. Used expo-barcode-scanner for native QR scanning. All QR codes are generated as base64 images. Auto-refresh and auto-cleanup (50 second rule) implemented. Ready for backend testing. Demo credentials: userid='dataentry', password='password123'. Database seeded with 5 sample applications."
+  - agent: "main"
+    message: "Completed developer credit feature. Added 'Developed by Supravat' text to Login screen (bottom of form) and Dashboard screen (footer of application list). Expo server restarted successfully."
