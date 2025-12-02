@@ -216,6 +216,10 @@ export default function Login() {
               </View>
             </>
           )}
+
+          <View style={styles.developerCredit}>
+            <Text style={styles.developerText}>Developed by Supravat</Text>
+          </View>
         </View>
       </View>
     </KeyboardAvoidingView>
